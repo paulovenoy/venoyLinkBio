@@ -28,3 +28,11 @@ test('Ativação do tema claro', () => {
   assert.ok(page.modes.has('light'));
   assert.match(page.image.src, /avatar-light\.png$/);
 });
+
+test('Retorno ao avatar escuro', () => {
+  const page = profile();
+  page.toggle();
+  page.toggle();
+  assert.equal(page.modes.has('light'), false);
+  assert.match(page.image.src, /\/avatar\.png$/);
+});
