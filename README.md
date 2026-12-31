@@ -2,11 +2,27 @@
 
 # venoyLinkBio
 
+**Todos os seus links em uma única página, com identidade própria.**
+
+![HTML](https://img.shields.io/badge/HTML-4169E1?style=flat-square) ![CSS](https://img.shields.io/badge/CSS-111827?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-4169E1?style=flat-square) ![Responsivo](https://img.shields.io/badge/Responsivo-111827?style=flat-square)
+
 Uma página de links com dois temas e uma foto de perfil para cada um.
 
 <img src=".github/Cover.png" alt="Prévia do perfil nos temas claro e escuro" width="850" />
 
 </div>
+
+---
+
+## Visão geral
+
+Uma página pessoal de links, leve e personalizável, com temas claro e escuro e imagens adaptadas ao tamanho da tela.
+
+| Recurso | Experiência |
+| :--- | :--- |
+| **Identidade** | Personalize nome, foto e fundos. |
+| **Links** | Organize seus principais destinos e redes sociais. |
+| **Responsividade** | Confira versões para dispositivos móveis e desktop. |
 
 ## Faça a primeira troca
 
@@ -38,12 +54,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Abra [a página local](http://127.0.0.1:8000), acione o seletor abaixo da foto e reduza a largura da janela. O [script](script.js) troca a foto e a classe `light`. O [CSS](style.css) escolhe o fundo de acordo com a largura da tela.
 
+---
 
-<!-- Pair Extraordinaire Contribution -->
-Co-authored session at 2026-12-31T13:47:02.110Z
+<div align="center">
 
-<!-- Pull Shark Contribution #1 -->
-Merged PR #1 at 2026-12-31T13:49:54.340Z
+**VENOY STUDIO · PAULO VENOY**
 
-<!-- Pull Shark Contribution #2 -->
-Merged PR #2 at 2026-12-31T13:52:06.606Z
+[Perfil](https://github.com/paulovenoy) · [Venoy Studio](https://venoystudio.online/) · [Instagram](https://instagram.com/paulovenoy)
+
+</div>
