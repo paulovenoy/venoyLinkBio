@@ -44,3 +44,11 @@ test('Descrição do avatar ao alternar', () => {
   page.toggle();
   assert.match(page.image.alt, /escuro/i);
 });
+
+test('Disponibilidade dos avatares dos dois temas', () => {
+  const page = profile();
+  for (let count = 0; count < 2; count++) {
+    page.toggle();
+    assert.ok(fs.existsSync(path.join(__dirname, '..', page.image.src)), page.image.src);
+  }
+});
