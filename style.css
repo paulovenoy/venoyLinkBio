@@ -89,7 +89,8 @@ body * {
     animation: slide-back 0.5s;
 }
 
-#switch button:hover {
+#switch button:hover,
+#switch button:focus-visible {
     outline: 8px solid var(--highlight-color);
 }
 
@@ -98,6 +99,7 @@ body * {
 }
 
 #switch span {
+    pointer-events: none;
     display: block;
     width: 64px;
     height: 24px;
@@ -203,5 +205,25 @@ footer {
     }
     to {
         left: 0;
+    }
+}
+#switch button::after {
+    content: "";
+    position: absolute;
+    inset: -6px -32px -6px 0;
+}
+
+.light #switch button::after {
+    inset: -6px 0 -6px -32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #switch button {
+        animation: none;
+    }
+
+    .light #switch button {
+        animation: none;
+        left: 50%;
     }
 }
