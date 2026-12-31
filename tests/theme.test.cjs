@@ -36,3 +36,11 @@ test('Retorno ao avatar escuro', () => {
   assert.equal(page.modes.has('light'), false);
   assert.match(page.image.src, /\/avatar\.png$/);
 });
+
+test('Descrição do avatar ao alternar', () => {
+  const page = profile();
+  page.toggle();
+  assert.match(page.image.alt, /claro/i);
+  page.toggle();
+  assert.match(page.image.alt, /escuro/i);
+});
