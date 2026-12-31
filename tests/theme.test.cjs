@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+function profile() {
+  const modes = new Set();
+  const image = {};
+  const document = {
+    documentElement: { classList: {
+      toggle(key) { if (modes.has(key)) modes.delete(key); else modes.add(key); },
+      contains(key) { return modes.has(key); },
+    } },
+    querySelector(selector) {
+      assert.equal(selector, '#profile img');
+      return { setAttribute(name, value) { image[name] = value; } };
+    },
+  };
+  const context = vm.createContext({ document });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../script.js'), 'utf8'), context);
+  return { toggle: context.toogleMode, image, modes };
+}
+
+test('Ativação do tema claro', () => {
+  const page = profile();
+  page.toggle();
+  assert.ok(page.modes.has('light'));
+  assert.match(page.image.src, /avatar-light\.png$/);
+});
